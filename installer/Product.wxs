@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product
+    Id="*"
+    Name="Fluent Todo"
+    Language="2052"
+    Codepage="936"
+    Version="0.1.6"
+    Manufacturer="Fluent Todo"
+    UpgradeCode="A6240180-7EF0-4768-A892-38A62DC6AA1C">
+
+    <Package
+      InstallerVersion="500"
+      Compressed="yes"
+      InstallScope="perUser"
+      SummaryCodepage="936"
+      Description="Fluent Todo 桌面待办与临期提醒" />
+    <MajorUpgrade DowngradeErrorMessage="已安装更新版本的 Fluent Todo。" />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="AppIcon" SourceFile="$(var.ProjectDir)\assets\app-icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLFOLDER" Name="Fluent Todo">
+          <Component Id="ApplicationFiles" Guid="34C5A69A-58D3-4857-A5D1-48B5B45B3C03">
+            <File Id="MainExecutable" Source="$(var.SourceDir)\fluent-todo.exe" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="Fluent Todo">
+          <Component Id="StartMenuShortcut" Guid="20786DF4-D958-4E45-993D-33D1EE5BED51">
+            <Shortcut
+              Id="ApplicationStartMenuShortcut"
+              Name="Fluent Todo"
+              Description="桌面待办与临期提醒"
+              Target="[INSTALLFOLDER]fluent-todo.exe"
+              WorkingDirectory="INSTALLFOLDER">
+              <ShortcutProperty Key="System.AppUserModel.ID" Value="Codex.FluentTodo" />
+            </Shortcut>
+            <RemoveFolder Id="RemoveApplicationProgramsFolder" On="uninstall" />
+            <RegistryValue
+              Root="HKCU"
+              Key="Software\FluentTodo"
+              Name="Installed"
+              Type="integer"
+              Value="1"
+              KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="MainFeature" Title="Fluent Todo" Level="1" Absent="disallow">
+      <ComponentRef Id="ApplicationFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Product>
+</Wix>

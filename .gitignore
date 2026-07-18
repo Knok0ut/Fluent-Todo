@@ -1,0 +1,28 @@
+# Rust and packaged output
+/target/
+/dist/
+**/*.rs.bk
+
+# Workspace-local toolchains and temporary files
+/.cargo-home/
+/.rustup-home/
+/.tmp/
+
+# Personal Todo data and local application state — never commit
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+/todos.db
+/FluentTodo/
+/.local-data/
+/data/
+/app.ron
+
+# Editor and operating-system files
+/.idea/
+/.vscode/
+Thumbs.db
+.DS_Store
