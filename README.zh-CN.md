@@ -70,7 +70,7 @@ cargo build --release
 .\installer\build-installer.ps1 -WixBin D:\tools\wix314
 ```
 
-安装包输出到 `dist\FluentTodo-0.1.7-x64.msi`。安装程序会创建带 `System.AppUserModel.ID=Codex.FluentTodo` 的开始菜单快捷方式，以便通知使用正确的应用身份。
+安装包输出到 `dist\FluentTodo-0.1.8-x64.msi`。安装程序会创建带 `System.AppUserModel.ID=Codex.FluentTodo` 的开始菜单快捷方式，以便通知使用正确的应用身份。
 
 ## 桌面固定实现
 

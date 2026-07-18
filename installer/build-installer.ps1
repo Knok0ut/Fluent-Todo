@@ -30,7 +30,7 @@ try {
     }
     New-Item -ItemType Directory -Force -Path $DistDir | Out-Null
     $WixObject = Join-Path $DistDir "Product.wixobj"
-    $MsiPath = Join-Path $DistDir "FluentTodo-0.1.7-x64.msi"
+    $MsiPath = Join-Path $DistDir "FluentTodo-0.1.8-x64.msi"
 
     & $Candle `
         -nologo `

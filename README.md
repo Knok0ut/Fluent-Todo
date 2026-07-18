@@ -70,7 +70,7 @@ For the portable WiX binaries, pass the extracted directory explicitly:
 .\installer\build-installer.ps1 -WixBin D:\tools\wix314
 ```
 
-The installer is written to `dist\FluentTodo-0.1.7-x64.msi`. It creates a Start menu shortcut with `System.AppUserModel.ID=Codex.FluentTodo`, allowing notifications to use the correct application identity.
+The installer is written to `dist\FluentTodo-0.1.8-x64.msi`. It creates a Start menu shortcut with `System.AppUserModel.ID=Codex.FluentTodo`, allowing notifications to use the correct application identity.
 
 ## Desktop pin implementation
 

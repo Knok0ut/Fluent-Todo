@@ -708,8 +708,6 @@ impl FluentTodoApp {
                                 self.summary_card(ui, palette);
                                 ui.add_space(14.0);
                                 self.quick_add_row(ui, palette);
-                                ui.add_space(8.0);
-                                self.detail_create_row(ui, palette);
                                 ui.add_space(12.0);
                                 self.filter_row(ui, palette);
                                 ui.add_space(10.0);
@@ -874,7 +872,7 @@ impl FluentTodoApp {
             .inner_margin(Margin::symmetric(12, 9))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    let input_width = (ui.available_width() - 85.0).max(100.0);
+                    let input_width = (ui.available_width() - 142.0).max(100.0);
                     let response = ui.add_sized(
                         [input_width, 34.0],
                         TextEdit::singleline(&mut self.quick_add)
@@ -886,6 +884,15 @@ impl FluentTodoApp {
                     if accent_button(ui, language.pick("添加", "Add"), palette).clicked() || enter
                     {
                         self.quick_create();
+                    }
+                    let detail_response =
+                        secondary_action_button(ui, language.pick("详细", "Details"), palette)
+                            .on_hover_text(language.pick(
+                                "新建任务并设置备注、截止时间和提醒",
+                                "Create with note, deadline, and reminder",
+                            ));
+                    if detail_response.clicked() {
+                        self.editor = Some(TodoEditor::create());
                     }
                 });
             });
@@ -945,22 +952,6 @@ impl FluentTodoApp {
                 if response.clicked() {
                     self.preferences.filter = filter;
                 }
-            }
-        });
-    }
-
-    fn detail_create_row(&mut self, ui: &mut egui::Ui, palette: Palette) {
-        let language = self.preferences.language;
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            if compact_button(
-                ui,
-                language.pick("详细新建任务", "New detailed task"),
-                palette.accent_soft,
-                palette.accent,
-            )
-            .clicked()
-            {
-                self.editor = Some(TodoEditor::create());
             }
         });
     }
@@ -1689,6 +1680,21 @@ fn accent_button(ui: &mut egui::Ui, text: &str, palette: Palette) -> egui::Respo
             .stroke(Stroke::NONE)
             .corner_radius(10)
             .min_size(Vec2::new(66.0, 34.0)),
+    )
+}
+
+fn secondary_action_button(ui: &mut egui::Ui, text: &str, palette: Palette) -> egui::Response {
+    ui.add(
+        egui::Button::new(
+            RichText::new(text)
+                .size(12.5)
+                .strong()
+                .color(palette.accent),
+        )
+        .fill(palette.accent_soft)
+        .stroke(Stroke::NONE)
+        .corner_radius(10)
+        .min_size(Vec2::new(60.0, 34.0)),
     )
 }
 
