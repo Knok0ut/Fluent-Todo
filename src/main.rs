@@ -708,6 +708,8 @@ impl FluentTodoApp {
                                 self.summary_card(ui, palette);
                                 ui.add_space(14.0);
                                 self.quick_add_row(ui, palette);
+                                ui.add_space(8.0);
+                                self.detail_create_row(ui, palette);
                                 ui.add_space(12.0);
                                 self.filter_row(ui, palette);
                                 ui.add_space(10.0);
@@ -947,6 +949,22 @@ impl FluentTodoApp {
         });
     }
 
+    fn detail_create_row(&mut self, ui: &mut egui::Ui, palette: Palette) {
+        let language = self.preferences.language;
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            if compact_button(
+                ui,
+                language.pick("详细新建任务", "New detailed task"),
+                palette.accent_soft,
+                palette.accent,
+            )
+            .clicked()
+            {
+                self.editor = Some(TodoEditor::create());
+            }
+        });
+    }
+
     fn search_row(&mut self, ui: &mut egui::Ui, palette: Palette) {
         let language = self.preferences.language;
         egui::Frame::new()
@@ -960,23 +978,13 @@ impl FluentTodoApp {
                             .size(12.0)
                             .color(palette.muted),
                     );
-                    let input_width = (ui.available_width() - 82.0).max(80.0);
+                    let input_width = ui.available_width().max(80.0);
                     ui.add_sized(
                         [input_width, 29.0],
                         TextEdit::singleline(&mut self.search)
                             .hint_text(language.pick("搜索标题或备注", "Search titles or notes"))
                             .frame(egui::Frame::NONE),
                     );
-                    if compact_button(
-                        ui,
-                        language.pick("详细新建", "New task"),
-                        palette.accent_soft,
-                        palette.accent,
-                    )
-                    .clicked()
-                    {
-                        self.editor = Some(TodoEditor::create());
-                    }
                 });
             });
     }
