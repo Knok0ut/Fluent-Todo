@@ -4,6 +4,10 @@
 
 Fluent Todo 是一款使用 Rust 与 egui 构建的轻量级 Windows 桌面待办小组件。它提供本地优先的任务管理、截止时间提醒、系统托盘工作流，以及精致的 Fluent 风格界面和可选桌面固定模式。
 
+## 运行截图
+
+![Fluent Todo Windows 运行界面](assets/fluent-todo-screenshot.png)
+
 ## 功能
 
 - 创建、查看、编辑、完成、搜索、筛选和删除任务。

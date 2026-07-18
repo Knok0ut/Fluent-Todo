@@ -4,6 +4,10 @@
 
 Fluent Todo is a lightweight Windows desktop task widget built with Rust and egui. It combines local-first task management, deadline reminders, a system tray workflow, and an optional desktop-pinned mode in a polished Fluent-inspired interface.
 
+## Screenshot
+
+![Fluent Todo running on Windows](assets/fluent-todo-screenshot.png)
+
 ## Features
 
 - Create, view, edit, complete, search, filter, and delete tasks.
